@@ -1,0 +1,89 @@
+@baseUrl = http://localhost:3001
+@jwtToken = {{loginUser.response.body.access_token}}
+
+### CREATE USER 
+# @name createUser
+POST {{baseUrl}}/user
+Content-Type: application/json
+
+{
+  "username": "",
+  "email": "",
+  "password": "123456"
+}
+
+### LOGIN USER
+# @name loginUser
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "user@email.com",
+  "password": "123456"
+}
+
+### UPDATE EMAIL
+# @name updateEmail
+PATCH  {{baseUrl}}/user/update/email
+Content-Type: application/json
+Authorization: Bearer {{jwtToken}}
+
+{
+  "newEmail": "barbosa@email.com"
+}
+
+
+### UPDATE PASSWORD
+# @name updatePassword
+PATCH {{baseUrl}}/user/update/password
+Content-Type: application/json
+Authorization: Bearer {{jwtToken}}
+
+{
+  "currentPassword": "456789",
+  "newPassword": "123456"
+}
+
+### CREATE ACCOUNT 
+# @name createAccount
+POST {{baseUrl}}/account
+Content-Type: application/json
+Authorization: Bearer {{jwtToken}}
+
+{
+  "name": "CARTAO SANTADER",
+  "type": "debit",
+  "currency": "BRL",
+  "balance": 4000
+}
+
+### FIND ACCOUNT BY USER ID
+# @name findAccountByUserId
+GET {{baseUrl}}/account/user
+Authorization: Bearer {{jwtToken}}
+
+### UPDATE ACCOUNT BY ID 
+# @name updateById
+PATCH {{baseUrl}}/account
+Content-Type: application/json
+Authorization: Bearer {{jwtToken}}
+
+{
+  "_id": "6936fd667e369b0ba8647cf3",
+  "name": "CARTAO CAIXA FEDERAL"
+}
+
+### DELETE ACCOUNT BY ID
+# @name deleteById
+DELETE {{baseUrl}}/account
+Content-Type: application/json
+Authorization: Bearer {{jwtToken}}
+
+{
+  "id": "6936fd667e369b0ba8647cf3"
+}
+
+### DELETE ALL ACOUNT BY USER(ID)
+# @name deleteAllUserId
+DELETE {{baseUrl}}/account/user
+Authorization: Bearer {{jwtToken}}

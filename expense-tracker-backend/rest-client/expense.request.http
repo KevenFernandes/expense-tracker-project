@@ -1,0 +1,55 @@
+@baseUrl = http://localhost:3001
+@jwtToke = {{loginUser.response.body.access_token}}
+
+
+### LOGIN USER
+# @name loginUser
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "user@email.com",
+  "password": "123456"
+}
+
+### CREATE EXPENSIVE 
+# @name createExpense
+POST {{baseUrl}}/expense
+Content-Type: application/json
+Authorization: Bearer {{jwtToke}}
+
+{
+  "value": 40,
+  "description": "HBO MAX",
+  "limitDate": 1764964548206,
+  "status": "pending",
+  "category": "693b287d1faf167d79b58a06",
+  "recurring": false,
+  "tags": ["casa", "urgente"]
+}
+
+### FIND ALL EXPENSE
+# @name findAllExpense
+GET {{baseUrl}}/expense
+Authorization: Bearer {{jwtToke}}
+
+### FIND ONE BY ID
+# @name findOneById
+GET {{baseUrl}}/expense/693c5fceb3dfa41ed5ec276e
+Authorization: Bearer {{jwtToke}}
+
+### UPDATE EXPENSE
+# @name editExpense
+PATCH {{baseUrl}}/expense/693c5fceb3dfa41ed5ec276e
+Content-Type: application/json
+Authorization: Bearer {{jwtToke}}
+
+{
+  "account": "693c69121098d815cf54bf40",
+  "category": "693b28901faf167d79b58a0b"
+}
+
+### DELETE EXPENSE
+# @name deleteExpense
+DELETE {{baseUrl}}/expense/693c5fceb3dfa41ed5ec276e
+Authorization: Bearer {{jwtToke}}
