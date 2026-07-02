@@ -1,15 +1,16 @@
-import { getSession } from "../lib/session";
-import { UserInfoInterface } from "../types/user-type";
+import { getSession } from '../lib/session';
+import { UserInfoInterface } from '../types/user-type';
 
-const BASE_URL = "http://localhost:3001/user";
+const API_URL = process.env.NEXT_PUBLIC_API_URL;
+const BASE_URL = `${API_URL}/user`;
 
 export const getInfoUser = async () => {
   const token = await getSession();
 
   const response = await fetch(`${BASE_URL}`, {
-    method: "GET",
+    method: 'GET',
     headers: {
-      "Content-Type": "application/json",
+      'Content-Type': 'application/json',
       Authorization: `Bearer ${token}`,
     },
   });
@@ -17,21 +18,21 @@ export const getInfoUser = async () => {
   const result = await response.json();
 
   if (!response.ok) {
-    throw new Error(result.message || "Unknown error getting user.");
+    throw new Error(result.message || 'Unknown error getting user.');
   }
 
   return result;
 };
 
 export const updateInfoUser = async (
-  user: UserInfoInterface
+  user: UserInfoInterface,
 ): Promise<UserInfoInterface> => {
   const token = await getSession();
 
   const response = await fetch(`${BASE_URL}/update`, {
-    method: "PATCH",
+    method: 'PATCH',
     headers: {
-      "Content-Type": "application/json",
+      'Content-Type': 'application/json',
       Authorization: `Bearer ${token}`,
     },
     body: JSON.stringify(user),
@@ -40,7 +41,7 @@ export const updateInfoUser = async (
   const result = await response.json();
 
   if (!response.ok) {
-    throw new Error(result.mesage || "Unknown erro updating info user");
+    throw new Error(result.mesage || 'Unknown erro updating info user');
   }
 
   return result;

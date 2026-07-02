@@ -1,36 +1,37 @@
-import { getSession } from "../lib/session";
+import { getSession } from '../lib/session';
 import {
   ExpenseInterface,
   ExpensePopulateInterface,
-} from "../types/expense-type";
+} from '../types/expense-type';
 
-const BASE_URL = "http://localhost:3001/expense";
+const API_URL = process.env.NEXT_PUBLIC_API_URL;
+const BASE_URL = `${API_URL}/expense`;
 
 export const getExpenses = async (): Promise<ExpensePopulateInterface[]> => {
   const token = await getSession();
   const response = await fetch(`${BASE_URL}/user`, {
-    method: "GET",
+    method: 'GET',
     headers: { Authorization: `Bearer ${token}` },
   });
 
   const result = await response.json();
 
   if (!response.ok) {
-    throw new Error(result.message || "Unknown error getting expense.");
+    throw new Error(result.message || 'Unknown error getting expense.');
   }
 
   return result;
 };
 
 export const createExpense = async (
-  data: Omit<ExpenseInterface, "_id">
+  data: Omit<ExpenseInterface, '_id'>,
 ): Promise<ExpenseInterface> => {
   const token = await getSession();
 
   const response = await fetch(`${BASE_URL}`, {
-    method: "POST",
+    method: 'POST',
     headers: {
-      "Content-Type": "application/json",
+      'Content-Type': 'application/json',
       Authorization: `Bearer ${token}`,
     },
     body: JSON.stringify(data),
@@ -39,7 +40,7 @@ export const createExpense = async (
   const result = await response.json();
 
   if (!response.ok) {
-    throw new Error(result.message || "Unknown error creating expense.");
+    throw new Error(result.message || 'Unknown error creating expense.');
   }
 
   return result;
@@ -50,14 +51,14 @@ export const updateExpense = async ({
   data,
 }: {
   _id: string;
-  data: Omit<ExpenseInterface, "_id">;
+  data: Omit<ExpenseInterface, '_id'>;
 }): Promise<ExpenseInterface> => {
   const token = await getSession();
 
   const response = await fetch(`${BASE_URL}/${_id}`, {
-    method: "PATCH",
+    method: 'PATCH',
     headers: {
-      "Content-Type": "application/json",
+      'Content-Type': 'application/json',
       Authorization: `Bearer ${token}`,
     },
     body: JSON.stringify(data),
@@ -66,7 +67,7 @@ export const updateExpense = async ({
   const result = await response.json();
 
   if (!response.ok) {
-    throw new Error(result.message || "Unknown error creating expense.");
+    throw new Error(result.message || 'Unknown error creating expense.');
   }
 
   return result;
@@ -76,14 +77,14 @@ export const deleteExpenseById = async (id: string) => {
   const token = await getSession();
 
   const response = await fetch(`${BASE_URL}/${id}`, {
-    method: "DELETE",
+    method: 'DELETE',
     headers: { Authorization: `Bearer ${token}` },
   });
 
   const result = await response.json();
 
   if (!response.ok) {
-    throw new Error(result.message || "Unknown error deleting expense.");
+    throw new Error(result.message || 'Unknown error deleting expense.');
   }
 
   return result;
