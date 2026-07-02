@@ -1,98 +1,140 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# Expense Tracker Back-end
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+Este é um projeto baseado em NestJS para gerenciamento de contas, categorias e despesas. O projeto utiliza uma arquitetura modular para organizar as funcionalidades, incluindo autenticação, usuários, contas, categorias e despesas.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+## Tecnologias
 
-## Description
+- **Node.js**: Versão 20 ou superior
+- **NestJS**: Framework de desenvolvimento de back-end baseado em TypeScript.
+- **TypeScript**: Versão 5.7 ou superior
+- **MongoDB**: Banco de dados NoSQL para armazenamento de dados.
+- **JWT**: Para autenticação e autorização dos usuários.
+- **bcryptjs**: Para hash e comparação de senhas.
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+## Funcionalidades Principais
 
-## Project setup
+- **Autenticação**: Fornecimento de endpoints para login e gerenciamento de tokens JWT.
+- **Contas**: Criação, atualização, exclusão e busca de contas por usuário.
+- **Categorias**: Criação, atualização, exclusão e busca de categorias por usuário.
+- **Despesas**: Criação, atualização, exclusão e busca de despesas por usuário.
 
-```bash
-$ npm install
+Estas são as funcionalidades básicas do projeto. Para mais detalhes sobre cada endpoint e sua funcionalidade, consulte a documentação gerada pelo Swagger no endpoint `/api`.
+
+## Estrutura de Pastas
+
+```
+src/
+├── account/
+│   ├── account.controller.ts
+│   ├── account.module.ts
+│   ├── account.service.ts
+│   ├── dto/
+│   │   ├── create-account.dto.ts
+│   │   └── response-account.dto.ts
+│   └── schemas/
+│       └── account.schema.ts
+├── auth/
+│   ├── auth.controller.ts
+│   ├── auth.module.ts
+│   ├── auth.service.ts
+│   ├── dto/
+│   │   └── login-auth.dto.ts
+│   ├── guard/
+│   │   └── jwt-auth.guard.ts
+│   ├── strategy/
+│   │   └── jwt.strategy.ts
+│   └── types/
+│       └── jwt-payload.types.ts
+├── category/
+│   ├── category.controller.ts
+│   ├── category.module.ts
+│   ├── category.service.ts
+│   ├── dto/
+│   │   ├── create-category.dto.ts
+│   │   └── update-category.dto.ts
+│   └── schemas/
+│       └── category.schema.ts
+├── common/
+│   ├── hashing/
+│   │   ├── bcrypt-hashing.service.ts
+│   │   └── hashing.service.ts
+│   └── module.ts
+├── expense/
+│   ├── dto/
+│   │   ├── create-expense.dto.ts
+│   │   └── update-expense.dto.ts
+│   ├── expense.controller.ts
+│   ├── expense.module.ts
+│   ├── expense.service.ts
+│   └── schemas/
+│       └── expense.schema.ts
+├── user/
+│   ├── dto/
+│   │   ├── create-user.dto.ts
+│   │   ├── response-user.dto.ts
+│   │   ├── update-password.dto.ts
+│   │   └── update-user.dto.ts
+│   ├── user.controller.ts
+│   ├── user.module.ts
+│   ├── user.service.ts
+│   └── schemas/
+│       └── user.schema.ts
+├── main.ts
+├── types/
+│   └── expense.types.ts
+└── app.module.ts
 ```
 
-## Compile and run the project
+## Como Executar o Projeto
+
+### Instalação
+
+1. Clone o repositório:
+
+   ```bash
+   git clone https://github.com/KevenFernandes/expense-tracker-project.git
+   cd expense-tracker-project
+   ```
+
+2. Encontre o projeto:
+
+   ```bash
+   cd expense-tracker-backend
+   ```
+
+3. Instale as dependências do projeto:
+
+   ```bash
+   npm install
+   ```
+
+### Variáveis de Ambiente
+
+O projeto utiliza variáveis de ambiente para configurar a conexão com o banco de dados e outras configurações importantes.
+
+1. Crie um arquivo `.env` na raiz do projeto com as seguintes variáveis:
+
+   ```
+   MONGO_URI=mongodb://localhost:27017/seu-banco-de-dados
+   JWT_SECRET=seu-segredo-jwt
+   ```
+
+### Execução
+
+Para iniciar o servidor, execute o seguinte comando:
 
 ```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+npm run start
 ```
 
-## Run tests
+O projeto será iniciado em `http://localhost:3000`.
 
-```bash
-# unit tests
-$ npm run test
+## Como Testar a API (REST Client)
 
-# e2e tests
-$ npm run test:e2e
+O projeto já inclui um arquivo chamado api.http na raiz com todas as rotas configuradas para testes (Users, Auth, Accounts, Categories e Expenses).
 
-# test coverage
-$ npm run test:cov
-```
+Para utilizá-lo:
 
-## Deployment
-
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
-
-```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
-```
-
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
-
-## Resources
-
-Check out a few resources that may come in handy when working with NestJS:
-
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
-
-## Support
-
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
-
-## Stay in touch
-
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
-
-## License
-
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+- Instale a extensão **REST Client** no seu VS Code.
+- Abra a pasta **rest-client** localizado na raiz do projeto.
+- Clique em **Send Request** (o link em texto que aparece logo acima de cada rota) para disparar as requisições.
